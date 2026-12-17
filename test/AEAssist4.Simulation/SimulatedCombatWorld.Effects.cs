@@ -176,10 +176,12 @@ public sealed partial class SimulatedCombatWorld
             return;
         if (IsActiveCastInterrupted())
         {
-            CancelActiveCast(refundRecast: true);
+            CancelActiveCast(refundRecast: true, byMovement: _player.IsMoving && _castRemainingMs > SlidecastWindowMs);
             return;
         }
+        NoteSlidecastMovementIfApplicable(_player.IsMoving);
         _castRemainingMs = Math.Max(0, _castRemainingMs - deltaMs);
+        NoteSlidecastMovementIfApplicable(_player.IsMoving);
     }
 
     private bool IsActiveCastInterrupted()
@@ -208,15 +210,17 @@ public sealed partial class SimulatedCombatWorld
         return live.IsTargetable == true && live.IsDead == targetsDead;
     }
 
-    private void CancelActiveCast(bool refundRecast)
+    private void CancelActiveCast(bool refundRecast, bool byMovement = false)
     {
         if (_castingActionId == 0)
             return;
         var cast = _activeCast;
+        var remainingBeforeCancel = _castRemainingMs;
         _castingActionId = 0;
         _castRemainingMs = 0;
         _activeCast = default;
         _castGeneration++;
+        OnCastCancelled(cast.TotalCastMs, remainingBeforeCancel, byMovement);
         if (refundRecast)
         {
             AdvanceRecastGroup(cast.MainRecastGroup, cast.MainRecastPerChargeMs);

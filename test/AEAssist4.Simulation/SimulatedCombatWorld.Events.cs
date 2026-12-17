@@ -376,7 +376,7 @@ public sealed partial class SimulatedCombatWorld
             return;
         if (IsActiveCastInterrupted())
         {
-            CancelActiveCast(refundRecast: true);
+            CancelActiveCast(refundRecast: true, byMovement: _player.IsMoving && _castRemainingMs > SlidecastWindowMs);
             return;
         }
 
@@ -385,6 +385,7 @@ public sealed partial class SimulatedCombatWorld
         _castRemainingMs = 0;
         _activeCast = default;
         _castGeneration++;
+        OnCastCompleted();
 
         _animationLockMs = MathF.Max(_animationLockMs, PostCastAnimationLockMs);
         ScheduleAnimationLockEvent();

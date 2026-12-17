@@ -301,6 +301,7 @@ public sealed partial class SimulatedCombatWorld
                 usedAdditionalGcd,
                 additionalGcdPerCharge);
             ScheduleCastEvent(_castGeneration);
+            OnCastStarted();
             LastActionId = actionId;
             LastFailureActionId = 0;
             LastFailureReason = null;

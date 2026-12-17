@@ -188,7 +188,11 @@ public sealed partial class SimulatedCombatWorld
         }
         else if (_castingActionId != 0 && player.IsMoving && _castRemainingMs > SlidecastWindowMs)
         {
-            CancelActiveCast(refundRecast: true);
+            CancelActiveCast(refundRecast: true, byMovement: true);
+        }
+        else
+        {
+            NoteSlidecastMovementIfApplicable(player.IsMoving);
         }
 
         _player = player;

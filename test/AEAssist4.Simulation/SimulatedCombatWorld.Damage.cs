@@ -452,6 +452,7 @@ public sealed partial class SimulatedCombatWorld
         _criticalAccumulator = 0;
         _directHitAccumulator = 0;
         ResetPositionalStats();
+        ResetCastTelemetry();
     }
 }
 
